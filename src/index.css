@@ -1,0 +1,297 @@
+@import url('https://fonts.googleapis.com/css2?family=Georama:ital,wght@0,100..900;1,100..900&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 210 40% 98%;
+    --foreground: 222.2 84% 4.9%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 222.2 84% 4.9%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 222.2 84% 4.9%;
+
+    --primary: 350 100% 44%;
+    --primary-foreground: 210 40% 98%;
+
+    --secondary: 210 40% 96.1%;
+    --secondary-foreground: 222.2 47.4% 11.2%;
+
+    --muted: 210 40% 96.1%;
+    --muted-foreground: 215.4 16.3% 46.9%;
+
+    --accent: 210 40% 96.1%;
+    --accent-foreground: 222.2 47.4% 11.2%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+
+    --success: 142 71% 45%;
+    --success-foreground: 210 40% 98%;
+
+    --border: 214.3 31.8% 91.4%;
+    --input: 214.3 31.8% 91.4%;
+    --ring: 221 83% 53%;
+
+    --radius: 0.75rem;
+
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 240 5.9% 10%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 240 4.8% 95.9%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    /* True black background */
+    --background: hsl(0, 0%, 0%);
+    --foreground: hsl(210, 40%, 98%);
+
+    /* Dark gray card color for contrast */
+    --card: hsl(220, 13%, 18%);
+    --card-foreground: hsl(213, 31%, 91%);
+
+    /* Popover styling consistent with cards */
+    --popover: hsl(220, 13%, 18%);
+    --popover-foreground: hsl(215, 20%, 90%);
+
+    /* Use Mahindra red as primary color */
+    --primary: hsl(350, 100%, 44%);
+    --primary-foreground: hsl(0, 0%, 98%);
+
+    /* Secondary color based on Mahindra dark gray */
+    --secondary: 220 13% 25%;
+    --secondary-foreground: 0 0% 98%;
+
+    /* Muted elements for subtle UI components */
+    --muted: 220 13% 18%;
+    --muted-foreground: 0 0% 75%;
+
+    /* Accent for form fields and UI elements */
+    --accent: 220 13% 28%;
+    --accent-foreground: 0 0% 98%;
+
+    /* Destructive and success colors */
+    --destructive: 0 70% 45%;
+    --destructive-foreground: 0 0% 98%;
+
+    --success: 142 60% 40%;
+    --success-foreground: 0 0% 98%;
+
+    /* UI element styling */
+    --border: 220 13% 28%;
+    --input: 220 13% 28%;
+    --ring: 355 83% 50%;
+
+    /* Sidebar styling for navigation */
+    --sidebar-background: 0 0% 0%;
+    --sidebar-foreground: 0 0% 98%;
+    --sidebar-primary: 355 83% 50%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 220 13% 28%;
+    --sidebar-accent-foreground: 0 0% 98%;
+    --sidebar-border: 220 13% 28%;
+    --sidebar-ring: 355 83% 50%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Georama', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-semibold tracking-tight;
+  }
+  
+  h1 {
+    @apply text-3xl lg:text-4xl;
+  }
+  
+  h2 {
+    @apply text-2xl lg:text-3xl;
+  }
+  
+  h3 {
+    @apply text-xl lg:text-2xl;
+  }
+  
+  .card-container {
+    @apply bg-card rounded-lg p-5 border border-border/60;
+  }
+  
+  .canvas-container {
+    @apply w-full h-[500px] bg-black/5 dark:bg-white/5 rounded-lg overflow-hidden;
+  }
+  
+  .grid-panel {
+    @apply grid gap-6 md:grid-cols-2;
+  }
+
+  /* Ensure Leaflet maps don't overlap with navigation */
+  .leaflet-container {
+    z-index: 1 !important;
+  }
+
+  /* Ensure Leaflet controls stay above the map but below navigation */
+  .leaflet-control-container {
+    z-index: 10 !important;
+  }
+  
+  .text-gradient {
+    @apply bg-gradient-to-r from-primary via-primary/90 to-primary/70 bg-clip-text text-transparent;
+  }
+}
+
+@layer utilities {
+  .shadow-glow {
+    box-shadow: 0 0 8px rgba(230, 30, 30, 0.6);
+  }
+
+  .animate-fade-in {
+    animation: fadeIn 0.3s ease-out forwards;
+  }
+
+  .animate-slide-up {
+    animation: slideUp 0.4s ease-out forwards;
+  }
+
+  /* Enhanced circular loader animations */
+  .animate-spin-smooth {
+    animation: spinSmooth 3s linear infinite;
+  }
+
+  .animate-spin-segments {
+    animation: spinSegments 2s linear infinite reverse;
+  }
+
+  .animate-pulse-glow {
+    animation: pulseGlow 2s ease-in-out infinite;
+  }
+
+  .animate-revolving-bar {
+    animation: revolvingBar 2.5s linear infinite;
+  }
+
+  .animate-counter-revolve {
+    animation: counterRevolve 3.5s linear infinite;
+  }
+
+  .animate-glow-pulse {
+    animation: glowPulse 1.5s ease-in-out infinite;
+  }
+
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+
+  @keyframes slideUp {
+    from {
+      transform: translateY(20px);
+      opacity: 0;
+    }
+    to {
+      transform: translateY(0);
+      opacity: 1;
+    }
+  }
+
+  @keyframes spinSmooth {
+    from {
+      transform: rotate(0deg);
+    }
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  @keyframes spinSegments {
+    0% {
+      transform: rotate(0deg);
+      opacity: 1;
+    }
+    50% {
+      transform: rotate(180deg);
+      opacity: 0.7;
+    }
+    100% {
+      transform: rotate(360deg);
+      opacity: 1;
+    }
+  }
+
+  @keyframes pulseGlow {
+    0%, 100% {
+      box-shadow: 0 0 20px rgba(227, 24, 55, 0.4);
+      transform: scale(1);
+    }
+    50% {
+      box-shadow: 0 0 30px rgba(227, 24, 55, 0.6);
+      transform: scale(1.05);
+    }
+  }
+
+  @keyframes revolvingBar {
+    0% {
+      transform: rotate(0deg);
+      opacity: 0.9;
+    }
+    25% {
+      opacity: 1;
+    }
+    50% {
+      transform: rotate(180deg);
+      opacity: 0.9;
+    }
+    75% {
+      opacity: 1;
+    }
+    100% {
+      transform: rotate(360deg);
+      opacity: 0.9;
+    }
+  }
+
+  @keyframes counterRevolve {
+    0% {
+      transform: rotate(360deg);
+      opacity: 0.5;
+    }
+    50% {
+      transform: rotate(180deg);
+      opacity: 0.7;
+    }
+    100% {
+      transform: rotate(0deg);
+      opacity: 0.5;
+    }
+  }
+
+  @keyframes glowPulse {
+    0%, 100% {
+      box-shadow: 0 0 20px rgba(227, 24, 55, 0.3);
+      opacity: 0.8;
+    }
+    50% {
+      box-shadow: 0 0 40px rgba(227, 24, 55, 0.6);
+      opacity: 1;
+    }
+  }
+}

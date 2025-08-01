@@ -1,0 +1,282 @@
+[
+    {
+        "id": "box-1",
+        "length": 10,
+        "width": 5,
+        "height": 5,
+        "weight": 50,
+        "fragility": "normal"
+    },
+    {
+        "id": "box-2",
+        "length": 10,
+        "width": 5,
+        "height": 5,
+        "weight": 50,
+        "fragility": "normal"
+    },
+    {
+        "id": "box-3",
+        "length": 10,
+        "width": 5,
+        "height": 5,
+        "weight": 50,
+        "fragility": "normal"
+    },
+    {
+        "id": "box-4",
+        "length": 10,
+        "width": 5,
+        "height": 5,
+        "weight": 50,
+        "fragility": "normal"
+    },
+    {
+        "id": "box-5",
+        "length": 10,
+        "width": 5,
+        "height": 5,
+        "weight": 50,
+        "fragility": "normal"
+    },
+    {
+        "id": "box-6",
+        "length": 6,
+        "width": 4,
+        "height": 4,
+        "weight": 30,
+        "fragility": "normal"
+    },
+    {
+        "id": "box-7",
+        "length": 6,
+        "width": 4,
+        "height": 4,
+        "weight": 30,
+        "fragility": "normal"
+    },
+    {
+        "id": "box-8",
+        "length": 6,
+        "width": 4,
+        "height": 4,
+        "weight": 30,
+        "fragility": "normal"
+    },
+    {
+        "id": "box-9",
+        "length": 6,
+        "width": 4,
+        "height": 4,
+        "weight": 30,
+        "fragility": "normal"
+    },
+    {
+        "id": "box-10",
+        "length": 6,
+        "width": 4,
+        "height": 4,
+        "weight": 30,
+        "fragility": "normal"
+    },
+    {
+        "id": "box-11",
+        "length": 6,
+        "width": 4,
+        "height": 4,
+        "weight": 30,
+        "fragility": "normal"
+    },
+    {
+        "id": "box-12",
+        "length": 6,
+        "width": 4,
+        "height": 4,
+        "weight": 30,
+        "fragility": "normal"
+    },
+    {
+        "id": "box-13",
+        "length": 6,
+        "width": 4,
+        "height": 4,
+        "weight": 30,
+        "fragility": "normal"
+    },
+    {
+        "id": "box-14",
+        "length": 6,
+        "width": 4,
+        "height": 4,
+        "weight": 30,
+        "fragility": "normal"
+    },
+    {
+        "id": "box-15",
+        "length": 6,
+        "width": 4,
+        "height": 4,
+        "weight": 30,
+        "fragility": "normal"
+    },
+    {
+        "id": "box-16",
+        "length": 3,
+        "width": 2,
+        "height": 2,
+        "weight": 10,
+        "fragility": "fragile"
+    },
+    {
+        "id": "box-17",
+        "length": 3,
+        "width": 2,
+        "height": 2,
+        "weight": 10,
+        "fragility": "fragile"
+    },
+    {
+        "id": "box-18",
+        "length": 3,
+        "width": 2,
+        "height": 2,
+        "weight": 10,
+        "fragility": "fragile"
+    },
+    {
+        "id": "box-19",
+        "length": 3,
+        "width": 2,
+        "height": 2,
+        "weight": 10,
+        "fragility": "fragile"
+    },
+    {
+        "id": "box-20",
+        "length": 3,
+        "width": 2,
+        "height": 2,
+        "weight": 10,
+        "fragility": "fragile"
+    },
+    {
+        "id": "box-21",
+        "length": 3,
+        "width": 2,
+        "height": 2,
+        "weight": 10,
+        "fragility": "fragile"
+    },
+    {
+        "id": "box-22",
+        "length": 3,
+        "width": 2,
+        "height": 2,
+        "weight": 10,
+        "fragility": "fragile"
+    },
+    {
+        "id": "box-23",
+        "length": 3,
+        "width": 2,
+        "height": 2,
+        "weight": 10,
+        "fragility": "fragile"
+    },
+    {
+        "id": "box-24",
+        "length": 3,
+        "width": 2,
+        "height": 2,
+        "weight": 10,
+        "fragility": "fragile"
+    },
+    {
+        "id": "box-25",
+        "length": 3,
+        "width": 2,
+        "height": 2,
+        "weight": 10,
+        "fragility": "fragile"
+    },
+    {
+        "id": "box-26",
+        "length": 3,
+        "width": 2,
+        "height": 2,
+        "weight": 10,
+        "fragility": "fragile"
+    },
+    {
+        "id": "box-27",
+        "length": 3,
+        "width": 2,
+        "height": 2,
+        "weight": 10,
+        "fragility": "fragile"
+    },
+    {
+        "id": "box-28",
+        "length": 3,
+        "width": 2,
+        "height": 2,
+        "weight": 10,
+        "fragility": "fragile"
+    },
+    {
+        "id": "box-29",
+        "length": 3,
+        "width": 2,
+        "height": 2,
+        "weight": 10,
+        "fragility": "fragile"
+    },
+    {
+        "id": "box-30",
+        "length": 3,
+        "width": 2,
+        "height": 2,
+        "weight": 10,
+        "fragility": "fragile"
+    },
+    {
+        "id": "box-31",
+        "length": 3,
+        "width": 2,
+        "height": 2,
+        "weight": 10,
+        "fragility": "fragile"
+    },
+    {
+        "id": "box-32",
+        "length": 3,
+        "width": 2,
+        "height": 2,
+        "weight": 10,
+        "fragility": "fragile"
+    },
+    {
+        "id": "box-33",
+        "length": 3,
+        "width": 2,
+        "height": 2,
+        "weight": 10,
+        "fragility": "fragile"
+    },
+    {
+        "id": "box-34",
+        "length": 3,
+        "width": 2,
+        "height": 2,
+        "weight": 10,
+        "fragility": "fragile"
+    },
+    {
+        "id": "box-35",
+        "length": 3,
+        "width": 2,
+        "height": 2,
+        "weight": 10,
+        "fragility": "fragile"
+    }
+]

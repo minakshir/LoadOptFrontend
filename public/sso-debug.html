@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SSO Debug - Load Optimizer</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        .container {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .debug-section {
+            margin: 20px 0;
+            padding: 15px;
+            background: #f8f9fa;
+            border-left: 4px solid #007bff;
+        }
+        .success { border-left-color: #28a745; }
+        .warning { border-left-color: #ffc107; }
+        .error { border-left-color: #dc3545; }
+        pre {
+            background: #e9ecef;
+            padding: 10px;
+            border-radius: 4px;
+            overflow-x: auto;
+        }
+        button {
+            background: #007bff;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 4px;
+            cursor: pointer;
+            margin: 5px;
+        }
+        button:hover {
+            background: #0056b3;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🔍 SSO Debug Tool - Load Optimizer</h1>
+        <p>This page helps debug what the SSO server returns after login.</p>
+
+        <div class="debug-section">
+            <h3>📍 Current URL Information</h3>
+            <p><strong>Full URL:</strong> <span id="fullUrl"></span></p>
+            <p><strong>Search Params:</strong> <span id="searchParams"></span></p>
+            <p><strong>Hash Fragment:</strong> <span id="hashFragment"></span></p>
+        </div>
+
+        <div class="debug-section">
+            <h3>🔑 Token Detection</h3>
+            <div id="tokenInfo"></div>
+        </div>
+
+        <div class="debug-section">
+            <h3>📋 All URL Parameters</h3>
+            <pre id="allParams"></pre>
+        </div>
+
+        <div class="debug-section">
+            <h3>🧪 Actions</h3>
+            <button onclick="testSSOCallback()">Test SSO Callback</button>
+            <button onclick="goToMainApp()">Go to Main App</button>
+            <button onclick="startSSOLogin()">Start New SSO Login</button>
+        </div>
+
+        <div id="results" class="debug-section" style="display: none;">
+            <h3>📊 Test Results</h3>
+            <pre id="testOutput"></pre>
+        </div>
+    </div>
+
+    <script>
+        // Display current URL information
+        document.getElementById('fullUrl').textContent = window.location.href;
+        document.getElementById('searchParams').textContent = window.location.search || '(none)';
+        document.getElementById('hashFragment').textContent = window.location.hash || '(none)';
+
+        // Check for tokens in various places
+        function detectTokens() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const hashParams = new URLSearchParams(window.location.hash.substring(1));
+            
+            const tokens = {
+                'URL access_token': urlParams.get('access_token'),
+                'URL token': urlParams.get('token'),
+                'Hash access_token': hashParams.get('access_token'),
+                'Hash token': hashParams.get('token'),
+                'URL code': urlParams.get('code'),
+                'Hash code': hashParams.get('code')
+            };
+
+            let tokenHtml = '';
+            let foundToken = null;
+
+            for (const [source, token] of Object.entries(tokens)) {
+                if (token) {
+                    tokenHtml += `<p class="success">✅ <strong>${source}:</strong> ${token.substring(0, 20)}...</p>`;
+                    if (!foundToken) foundToken = token;
+                } else {
+                    tokenHtml += `<p>❌ <strong>${source}:</strong> Not found</p>`;
+                }
+            }
+
+            document.getElementById('tokenInfo').innerHTML = tokenHtml;
+
+            // Store found token for testing
+            window.detectedToken = foundToken;
+
+            return foundToken;
+        }
+
+        // Display all parameters
+        function displayAllParams() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const hashParams = new URLSearchParams(window.location.hash.substring(1));
+            
+            const allParams = {
+                searchParams: Object.fromEntries(urlParams.entries()),
+                hashParams: Object.fromEntries(hashParams.entries())
+            };
+
+            document.getElementById('allParams').textContent = JSON.stringify(allParams, null, 2);
+        }
+
+        // Test SSO callback with detected token
+        async function testSSOCallback() {
+            const token = window.detectedToken;
+            
+            if (!token) {
+                showResults('❌ No token detected to test with');
+                return;
+            }
+
+            showResults('🧪 Testing SSO callback with detected token...');
+
+            try {
+                const response = await fetch('http://localhost:3001/api/auth/sso/callback', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({ access_token: token }),
+                    credentials: 'include'
+                });
+
+                const data = await response.json();
+                
+                if (response.ok && data.success) {
+                    showResults(`✅ SSO Callback Success!\n\nUser: ${JSON.stringify(data.user, null, 2)}\n\nYou should now be logged in. Redirecting to main app...`);
+                    setTimeout(() => {
+                        window.location.href = '/';
+                    }, 3000);
+                } else {
+                    showResults(`❌ SSO Callback Failed:\n\n${JSON.stringify(data, null, 2)}`);
+                }
+            } catch (error) {
+                showResults(`❌ Network Error:\n\n${error.message}`);
+            }
+        }
+
+        function showResults(text) {
+            document.getElementById('testOutput').textContent = text;
+            document.getElementById('results').style.display = 'block';
+        }
+
+        function goToMainApp() {
+            window.location.href = '/';
+        }
+
+        function startSSOLogin() {
+            window.location.href = 'http://localhost:3001/api/auth/sso/redirect';
+        }
+
+        // Initialize
+        detectTokens();
+        displayAllParams();
+    </script>
+</body>
+</html>
