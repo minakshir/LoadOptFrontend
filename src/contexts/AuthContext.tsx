@@ -98,6 +98,7 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
   useEffect(() => {
     const checkAuthStatus = async (): Promise<void> => {
       try {
+        //use dev access cookies here for local SSO validation
         document.cookie="access_token=3fe1c31d-712f-4ecb-95be-83336b8b703d";
         // Following Mahindra guide: Check for access_token in cookies first
         console.log('🔍 SSO Debug - Checking for access_token in cookies...');
